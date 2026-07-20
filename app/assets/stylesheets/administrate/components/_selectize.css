@@ -5,3 +5,97 @@
 .selectize-dropdown-content .optgroup .option {
   padding-left: 1em;
 }
+
+/*
+ * Recolor Selectize with Administrate's theme variables so that it follows
+ * the active (light or dark) color scheme. The vendored Selectize themes
+ * hardcode light-mode colors.
+ */
+
+.selectize-dropdown,
+.selectize-input,
+.selectize-input input {
+  color: var(--base-font-color);
+}
+
+.selectize-input,
+.selectize-control.single .selectize-input.input-active {
+  background: var(--surface-color);
+}
+
+.selectize-input {
+  border-color: var(--base-border-color);
+}
+
+.selectize-input.full {
+  background-color: var(--surface-color);
+}
+
+.selectize-control.single .selectize-input {
+  background-color: var(--surface-color);
+  background-image: none;
+  border-color: var(--base-border-color);
+}
+
+.selectize-control .selectize-input.disabled {
+  background-color: var(--surface-muted-color);
+}
+
+.selectize-input.dropdown-active::before {
+  background: var(--base-border-color);
+}
+
+.selectize-control.multi .selectize-input [data-value] {
+  background-color: var(--button-background-color);
+  background-image: none;
+  border-color: var(--button-background-color);
+  color: var(--button-text-color);
+  text-shadow: none;
+}
+
+.selectize-control.multi .selectize-input [data-value].active {
+  background-color: var(--button-background-color-active);
+  background-image: none;
+  border-color: var(--button-background-color-active);
+}
+
+.selectize-control.plugin-remove_button .item .remove {
+  border-left-color: var(--button-text-color);
+}
+
+.selectize-dropdown {
+  background: var(--surface-color);
+  border-color: var(--base-border-color);
+}
+
+.selectize-dropdown.single {
+  border-color: var(--base-border-color);
+}
+
+.selectize-dropdown .optgroup-header {
+  background: var(--surface-color);
+  color: var(--hint-grey);
+}
+
+.selectize-dropdown .optgroup {
+  border-top-color: var(--base-border-color);
+}
+
+.selectize-dropdown .active,
+.selectize-dropdown .selected {
+  background-color: var(--base-background-color-alt);
+  color: var(--base-font-color);
+}
+
+.selectize-dropdown .active:not(.selected) {
+  background: rgb(from var(--action-color) r g b / 20%);
+  color: var(--base-font-color);
+}
+
+.selectize-dropdown .create {
+  color: var(--hint-grey);
+}
+
+.selectize-dropdown [data-selectable] .highlight {
+  background: rgb(from var(--action-color) r g b / 25%);
+}

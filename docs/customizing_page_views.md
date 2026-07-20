@@ -120,6 +120,37 @@ For example, you can add a button in the middle of the header as follows:
 <%= render template: 'administrate/application/_index_header', locals: local_assigns %>
 ```
 
+## Dark mode
+
+Administrate's stylesheets support light and dark color schemes. By default
+the dashboard follows the operating system preference (`prefers-color-scheme`).
+
+To force a particular scheme regardless of the OS preference, set the
+`data-color-scheme` attribute on the `<html>` element to `"light"` or
+`"dark"`. You can do this by [overriding the layout](#customizing-layouts) template
+(`app/views/layouts/administrate/application.html.erb`):
+
+```eruby
+<html lang="<%= I18n.locale %>" data-color-scheme="dark">
+```
+
+All colors are defined as CSS custom properties on `:root`. To tweak the dark
+palette, add a custom stylesheet and redefine any of the variables inside a
+`prefers-color-scheme` media query (or under `[data-color-scheme="dark"]` if
+you force the scheme):
+
+```css
+@media (prefers-color-scheme: dark) {
+  :root {
+    --base-background-color: #101418;
+    --surface-color: #191f26;
+  }
+}
+```
+
+See `app/assets/stylesheets/administrate/library/_variables.scss` for the
+full list of variables.
+
 ## Adding custom CSS and JS
 
 You can add custom CSS and JS to Administrate. Put the files in the

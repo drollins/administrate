@@ -1,0 +1,95 @@
+// Recolor Trix with Administrate's theme variables so that it follows the
+// active (light or dark) color scheme. The vendored Trix stylesheet hardcodes
+// light-mode colors, and its toolbar icons are black SVGs, which we run
+// through --vendor-icon-filter to keep them visible on dark backgrounds.
+
+// The Trix stylesheet is loaded from the vendored gem, so we can't modify it
+// directly. Instead, we override its styles here, which is loaded after the
+// vendored stylesheet, so our overrides take precedence.
+
+// If Trix later introduces a dark mode, then removing this file and use the
+// built-in dark mode instead could be considered. However, the Trix dark mode
+// would then use the palette used by Trix which may not match the Administrate
+// palette, so it may be preferable to keep this file and continue to use the
+// Administrate palette for Trix. Note that the --vendor-icon-filter rules
+// below assume Trix ships black, light-mode-only icon images; if Trix ever
+// makes its icons theme-aware, inverting them would corrupt them and those
+// rules must be removed.
+
+trix-editor {
+  background-color: var(--surface-color);
+  border: var(--base-border);
+  border-radius: var(--base-border-radius);
+}
+
+trix-toolbar .trix-button-group {
+  background-color: var(--surface-color);
+  border: var(--base-border);
+}
+
+trix-toolbar .trix-button {
+  border-bottom-color: var(--base-border-color);
+  color: var(--base-font-color);
+}
+
+trix-editor .trix-button {
+  color: var(--base-font-color);
+}
+
+trix-toolbar .trix-button:not(:first-child) {
+  border-left-color: var(--base-border-color);
+}
+
+trix-toolbar .trix-button.trix-active {
+  background: rgb(from var(--action-color) r g b / 25%);
+  color: var(--base-font-color);
+}
+
+trix-toolbar .trix-button:disabled {
+  color: rgb(from var(--base-font-color) r g b / 25%);
+}
+
+trix-toolbar .trix-button--icon::before {
+  filter: var(--vendor-icon-filter);
+}
+
+trix-toolbar .trix-dialog {
+  background: var(--surface-color);
+  box-shadow: 0 0.3em 1em rgb(from var(--black) r g b / 30%);
+}
+
+trix-toolbar .trix-input--dialog {
+  background-color: var(--surface-color);
+  border: var(--base-border);
+  color: var(--base-font-color);
+}
+
+trix-editor .trix-button.trix-active {
+  background: rgb(from var(--action-color) r g b / 25%);
+}
+
+trix-editor .trix-button--remove {
+  background-color: var(--surface-color);
+}
+
+trix-editor .trix-button--remove::before {
+  filter: var(--vendor-icon-filter);
+}
+
+.trix-content blockquote {
+  border-color: var(--base-border-color);
+}
+
+.trix-content pre {
+  background-color: var(--surface-muted-color);
+  color: var(--base-font-color);
+}
+
+.trix-content .attachment--preview .attachment__caption {
+  color: var(--hint-grey);
+}
+
+.trix-content .attachment--file {
+  border: var(--base-border);
+  color: var(--base-font-color);
+}

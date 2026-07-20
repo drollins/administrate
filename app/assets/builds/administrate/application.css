@@ -2198,6 +2198,7 @@ trix-editor .attachment__metadata .attachment__size {
 
 /* stylelint-disable scss/dollar-variable-empty-line-before */
 :root {
+  color-scheme: light;
   --base-line-height: 1.5;
   --heading-line-height: 1.2;
   --base-border-radius: 4px;
@@ -2226,8 +2227,15 @@ trix-editor .attachment__metadata .attachment__size {
   --base-font-color: var(--grey-7);
   --action-color: var(--blue);
   --action-color-active: #145ea8;
+  --button-text-color: var(--white);
+  --button-background-color: var(--action-color);
+  --button-background-color-active: var(--action-color-active);
+  --danger-button-background-color: var(--danger-color);
+  --danger-button-background-color-active: var(--danger-color-active);
   --base-background-color: var(--grey-0);
   --base-background-color-alt: #eaebeb;
+  --surface-color: var(--white);
+  --surface-muted-color: var(--grey-1);
   --focus-outline-color: rgb(from var(--action-color) r g b / 40%);
   --focus-outline-width: 3px;
   --focus-outline-offset: 1px;
@@ -2257,8 +2265,88 @@ trix-editor .attachment__metadata .attachment__size {
   --main-content-shadow: 0 0 6px 0 rgb(from var(--black) r g b / 12%),
                          0 2px 2px rgb(from var(--black) r g b / 20%);
   --base-border-color-hover: rgb(178.4 179.2 180);
+  --vendor-icon-filter: none;
   --base-duration: 250ms;
   --base-timing: ease-in-out;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-color-scheme=light]) {
+    color-scheme: dark;
+    --danger-color: #e88b8b;
+    --danger-color-active: #f0a7a7;
+    --hint-grey: #8b97a3;
+    --base-font-color: #d5dce2;
+    --action-color: #5da7e8;
+    --action-color-active: #82bcf0;
+    --button-background-color: var(--blue);
+    --button-background-color-active: #145ea8;
+    --danger-button-background-color: var(--red);
+    --danger-button-background-color-active: #a92626;
+    --base-background-color: #12181f;
+    --base-background-color-alt: #26313c;
+    --surface-color: #1b232c;
+    --surface-muted-color: #222c36;
+    --alert-background-color: #3d3712;
+    --alert-text-color: #ece289;
+    --alert-link-color: #f5eeb6;
+    --alert-link-hover-color: #faf6d4;
+    --error-background-color: #46262a;
+    --error-text-color: #f0c7ca;
+    --error-link-color: #f7dfe0;
+    --error-link-hover-color: #fcf0f0;
+    --notice-background-color: #1f2f42;
+    --notice-text-color: #c8d9ec;
+    --notice-link-color: #e0eaf5;
+    --notice-link-hover-color: #f0f6fb;
+    --success-background-color: #2c3615;
+    --success-text-color: #dbe6a9;
+    --success-link-color: #ebf1c9;
+    --success-link-hover-color: #f5f8e3;
+    --base-border-color: #35414d;
+    --base-border-color-hover: #4a5866;
+    --main-content-shadow: 0 0 6px 0 rgb(from var(--black) r g b / 35%),
+                           0 2px 2px rgb(from var(--black) r g b / 45%);
+    --vendor-icon-filter: invert(88%);
+  }
+}
+:root[data-color-scheme=dark] {
+  color-scheme: dark;
+  --danger-color: #e88b8b;
+  --danger-color-active: #f0a7a7;
+  --hint-grey: #8b97a3;
+  --base-font-color: #d5dce2;
+  --action-color: #5da7e8;
+  --action-color-active: #82bcf0;
+  --button-background-color: var(--blue);
+  --button-background-color-active: #145ea8;
+  --danger-button-background-color: var(--red);
+  --danger-button-background-color-active: #a92626;
+  --base-background-color: #12181f;
+  --base-background-color-alt: #26313c;
+  --surface-color: #1b232c;
+  --surface-muted-color: #222c36;
+  --alert-background-color: #3d3712;
+  --alert-text-color: #ece289;
+  --alert-link-color: #f5eeb6;
+  --alert-link-hover-color: #faf6d4;
+  --error-background-color: #46262a;
+  --error-text-color: #f0c7ca;
+  --error-link-color: #f7dfe0;
+  --error-link-hover-color: #fcf0f0;
+  --notice-background-color: #1f2f42;
+  --notice-text-color: #c8d9ec;
+  --notice-link-color: #e0eaf5;
+  --notice-link-hover-color: #f0f6fb;
+  --success-background-color: #2c3615;
+  --success-text-color: #dbe6a9;
+  --success-link-color: #ebf1c9;
+  --success-link-hover-color: #f5f8e3;
+  --base-border-color: #35414d;
+  --base-border-color-hover: #4a5866;
+  --main-content-shadow: 0 0 6px 0 rgb(from var(--black) r g b / 35%),
+                         0 2px 2px rgb(from var(--black) r g b / 45%);
+  --vendor-icon-filter: invert(88%);
 }
 
 /* stylelint-enable scss/dollar-variable-empty-line-before */
@@ -2316,7 +2404,7 @@ textarea {
 input:not([type]),
 textarea {
   appearance: none;
-  background-color: var(--white);
+  background-color: var(--surface-color);
   border: var(--base-border);
   border-radius: var(--base-border-radius);
   padding: 0.5em;
@@ -2373,7 +2461,7 @@ textarea:focus {
 [type=week]:disabled,
 input:not([type]):disabled,
 textarea:disabled {
-  background-color: var(--grey-1);
+  background-color: var(--surface-muted-color);
   cursor: not-allowed;
 }
 [type=color]:disabled:hover,
@@ -2657,10 +2745,10 @@ button,
 [type=submit],
 .button {
   appearance: none;
-  background-color: var(--action-color);
+  background-color: var(--button-background-color);
   border: 0;
   border-radius: var(--base-border-radius);
-  color: var(--white);
+  color: var(--button-text-color);
   cursor: pointer;
   display: inline-block;
   font-family: var(--base-font-family);
@@ -2688,8 +2776,8 @@ button:not(.link):hover,
 [type=reset]:not(.link):hover,
 [type=submit]:not(.link):hover,
 .button:not(.link):hover {
-  background-color: var(--action-color-active);
-  color: var(--white);
+  background-color: var(--button-background-color-active);
+  color: var(--button-text-color);
 }
 button:not(.link):focus,
 [type=button]:not(.link):focus,
@@ -2704,7 +2792,7 @@ button:not(.link):disabled:hover,
 [type=reset]:not(.link):disabled:hover,
 [type=submit]:not(.link):disabled:hover,
 .button:not(.link):disabled:hover {
-  background-color: var(--action-color);
+  background-color: var(--button-background-color);
 }
 
 form.button_to { /* stylelint-disable selector-no-qualifying-type, selector-class-pattern */ }
@@ -2721,14 +2809,14 @@ form.button_to .link {
 }
 
 .button--danger {
-  background-color: var(--danger-color);
+  background-color: var(--danger-button-background-color);
 }
 .button--danger:not(.link):hover {
-  background-color: var(--danger-color-active);
-  color: var(--white);
+  background-color: var(--danger-button-background-color-active);
+  color: var(--button-text-color);
 }
 .button--danger:not(.link):disabled:hover {
-  background-color: var(--danger-color-active);
+  background-color: var(--danger-button-background-color-active);
 }
 
 .button--nav {
@@ -2847,7 +2935,7 @@ form.button_to .link {
 }
 
 .field-unit--required .field-unit__label label::after {
-  color: var(--red);
+  color: var(--danger-color);
   content: " *";
 }
 
@@ -2924,7 +3012,7 @@ form.button_to .link {
 }
 
 .main-content {
-  background-color: var(--white);
+  background-color: var(--surface-color);
   border-radius: var(--base-border-radius);
   box-shadow: var(--main-content-shadow);
   flex: 1 1 100%;
@@ -3085,6 +3173,177 @@ form.button_to .link {
 
 .selectize-dropdown-content .optgroup .option {
   padding-left: 1em;
+}
+
+/*
+ * Recolor Selectize with Administrate's theme variables so that it follows
+ * the active (light or dark) color scheme. The vendored Selectize themes
+ * hardcode light-mode colors.
+ */
+.selectize-dropdown,
+.selectize-input,
+.selectize-input input {
+  color: var(--base-font-color);
+}
+
+.selectize-input,
+.selectize-control.single .selectize-input.input-active {
+  background: var(--surface-color);
+}
+
+.selectize-input {
+  border-color: var(--base-border-color);
+}
+
+.selectize-input.full {
+  background-color: var(--surface-color);
+}
+
+.selectize-control.single .selectize-input {
+  background-color: var(--surface-color);
+  background-image: none;
+  border-color: var(--base-border-color);
+}
+
+.selectize-control .selectize-input.disabled {
+  background-color: var(--surface-muted-color);
+}
+
+.selectize-input.dropdown-active::before {
+  background: var(--base-border-color);
+}
+
+.selectize-control.multi .selectize-input [data-value] {
+  background-color: var(--button-background-color);
+  background-image: none;
+  border-color: var(--button-background-color);
+  color: var(--button-text-color);
+  text-shadow: none;
+}
+
+.selectize-control.multi .selectize-input [data-value].active {
+  background-color: var(--button-background-color-active);
+  background-image: none;
+  border-color: var(--button-background-color-active);
+}
+
+.selectize-control.plugin-remove_button .item .remove {
+  border-left-color: var(--button-text-color);
+}
+
+.selectize-dropdown {
+  background: var(--surface-color);
+  border-color: var(--base-border-color);
+}
+
+.selectize-dropdown.single {
+  border-color: var(--base-border-color);
+}
+
+.selectize-dropdown .optgroup-header {
+  background: var(--surface-color);
+  color: var(--hint-grey);
+}
+
+.selectize-dropdown .optgroup {
+  border-top-color: var(--base-border-color);
+}
+
+.selectize-dropdown .active,
+.selectize-dropdown .selected {
+  background-color: var(--base-background-color-alt);
+  color: var(--base-font-color);
+}
+
+.selectize-dropdown .active:not(.selected) {
+  background: rgb(from var(--action-color) r g b/20%);
+  color: var(--base-font-color);
+}
+
+.selectize-dropdown .create {
+  color: var(--hint-grey);
+}
+
+.selectize-dropdown [data-selectable] .highlight {
+  background: rgb(from var(--action-color) r g b/25%);
+}
+
+trix-editor {
+  background-color: var(--surface-color);
+  border: var(--base-border);
+  border-radius: var(--base-border-radius);
+}
+
+trix-toolbar .trix-button-group {
+  background-color: var(--surface-color);
+  border: var(--base-border);
+}
+
+trix-toolbar .trix-button {
+  border-bottom-color: var(--base-border-color);
+  color: var(--base-font-color);
+}
+
+trix-editor .trix-button {
+  color: var(--base-font-color);
+}
+
+trix-toolbar .trix-button:not(:first-child) {
+  border-left-color: var(--base-border-color);
+}
+
+trix-toolbar .trix-button.trix-active {
+  background: rgb(from var(--action-color) r g b/25%);
+  color: var(--base-font-color);
+}
+
+trix-toolbar .trix-button:disabled {
+  color: rgb(from var(--base-font-color) r g b/25%);
+}
+
+trix-toolbar .trix-button--icon::before {
+  filter: var(--vendor-icon-filter);
+}
+
+trix-toolbar .trix-dialog {
+  background: var(--surface-color);
+  box-shadow: 0 0.3em 1em rgb(from var(--black) r g b/30%);
+}
+
+trix-toolbar .trix-input--dialog {
+  background-color: var(--surface-color);
+  border: var(--base-border);
+  color: var(--base-font-color);
+}
+
+trix-editor .trix-button.trix-active {
+  background: rgb(from var(--action-color) r g b/25%);
+}
+
+trix-editor .trix-button--remove {
+  background-color: var(--surface-color);
+}
+
+trix-editor .trix-button--remove::before {
+  filter: var(--vendor-icon-filter);
+}
+
+.trix-content blockquote {
+  border-color: var(--base-border-color);
+}
+
+.trix-content pre {
+  background-color: var(--surface-muted-color);
+  color: var(--base-font-color);
+}
+
+.trix-content .attachment--preview .attachment__caption {
+  color: var(--hint-grey);
+}
+
+.trix-content .attachment--file {
+  border: var(--base-border);
+  color: var(--base-font-color);
 }
 
 /*# sourceMappingURL=application.css.map */
